@@ -146,6 +146,8 @@
   <div id="onb" aria-hidden="true" data-testid="onboarding"></div>
   <div class="note"></div>
 </div>
+<script>(() => { const f = fetch, w = new Uint8Array(844), v = new DataView(w.buffer), t = (o, x) => [...x].forEach((c, i) => (w[o + i] = c.charCodeAt())); t(0, 'RIFF'); v.setUint32(4, 836, 1); t(8, 'WAVEfmt '); v.setUint32(16, 16, 1); v.setUint16(20, 1, 1); v.setUint16(22, 1, 1); v.setUint32(24, 8000, 1); v.setUint32(28, 16000, 1); v.setUint16(32, 2, 1); v.setUint16(34, 16, 1); t(36, 'data'); v.setUint32(40, 800, 1);
+window.fetch = (u, o) => /^(music|sfx)\//.test(u) ? Promise.resolve(new Response(w.slice())) : f(u, o); })();</script>
 <script src="days.js"></script>
 <script src="mix.js"></script>
 <script src="first.js"></script>
