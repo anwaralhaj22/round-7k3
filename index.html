@@ -2,9 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-<title>1%: الجولة، 3 أيام</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>1%: الجولة، 3 أيام</title>
+
 <link rel="preload" href="fonts/cairo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -16,6 +17,8 @@
   <button id="c-next" hidden>بكرة</button>
   <button id="c-wipe">ابدأ من أول</button>
   <button id="c-first">أول دخول</button>
+  <button id="c-skip" data-testid="onb-skip" hidden>تخطّي الأسئلة</button>
+  <button id="c-far" aria-pressed="false">هدف بعيد</button>
   <button id="c-look">رجل</button>
   <button id="c-day">اليوم <span class="num">1</span></button>
   <button id="c-back">رجع بعد غياب</button>
@@ -25,6 +28,8 @@
   <button id="c-again">من جديد</button>
   <button id="c-50">الرتبة <span class="num">50</span></button>
   <button id="c-block">خلص البلوك</button>
+  <button id="c-keys">الرتبة: مفتاحين</button>
+  <button id="c-weak">نقطة الضعف</button>
   <button id="c-full" hidden>خلّص التمرين</button>
   <button id="c-log">التسجيل: <span>زي اليوم</span></button>
   <button id="c-state">الحالة</button>
@@ -55,7 +60,7 @@
 
   <div class="lbl bosslbl" data-testid="boss-label">
     <small data-k="kicker">وحش الشهر</small><b data-k="name">محروق</b>
-    <div class="hp"><span class="num" data-hp>290</span> من <span class="num" data-max>1,000</span> عافية باقية<svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div>
+    <div class="hp"><span class="num" data-hp>290</span> من <span class="num" data-max>1,000</span> صحة باقية<svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div>
     <div class="beaten">انطرح!</div>
     <div class="wait-line" data-testid="wait-line">يطيح مع تمرينك الجاي</div>
     <div class="back-line" data-testid="back-line"></div>
@@ -73,12 +78,12 @@
   <div class="week" data-testid="week-strip" aria-label="أسبوعك"></div>
   <div class="wkg"><button class="wk-card" data-testid="weeks-card"><b></b><span class="sr" data-testid="wr-this-week"></span></button></div>
 
-  <button class="go" data-testid="cta"><i class="lift"></i><span class="slab"><i class="go-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 12"/><path transform="translate(6.5 6.2) scale(.48)" d="M13 3L5 13h6l-1 8 8-10h-6z" fill="currentColor" stroke="none"/></svg></i><small class="go-n">ضربة الرجعة</small><small class="go-f" data-testid="tmp-free-card">تمرين الأسبوع المجاني</small><b class="go-a">ابدأ</b><span class="go-b" data-testid="day-title">تمرين للجسم كله</span><span class="go-c"><span class="num">32</span> دقيقة</span></span></button>
+  <button class="go" data-testid="cta"><i class="lift"></i><span class="slab"><i class="go-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 12"/><path transform="translate(6.5 6.2) scale(.48)" d="M13 3L5 13h6l-1 8 8-10h-6z" fill="currentColor" stroke="none"/></svg></i><small class="go-n">ضربة الرجعة</small><small class="go-f" data-testid="tmp-free-card">تمرين الأسبوع المجاني</small><b class="go-a">ابدأ</b><span class="go-b" data-testid="day-title">الجسم كله</span><span class="go-c"><span class="num">32</span> دقيقة</span></span></button>
   <button class="go rest-go" data-testid="rest-go"><i class="lift"></i><span class="slab"><b>اطرح الوحش</b></span></button>
   <div class="tools" data-testid="tmp-tools-row" role="group" aria-label="أدوات التمرين">
     <button class="shr" data-testid="tmp-boss-share" hidden><span></span></button>
     <button data-k="breath" data-testid="tmp-breath"><img class="tp" src="art/props/breath.webp" alt=""><span>تنفس واسترخي</span></button>
-    <div class="restrow"><button data-testid="rest-done">خلصت اليوم</button><button data-testid="rest-next">الجاي <span></span></button></div>
+    <div class="restrow"><button data-testid="rest-done">خلصت اليوم</button><button data-testid="rest-next">تمرينك الجاي <span></span></button></div>
     <button data-k="own" data-testid="own-entry"><img class="tp" src="art/props/own.webp" alt=""><span>تمرينك على كيفك</span></button>
     <button data-k="out" data-testid="tmp-outside-row"><img class="tp" src="art/props/out.webp" alt=""><span>تمرنت برا التطبيق؟</span></button>
     <button data-k="learn" data-testid="learn-card"><img class="tp" src="art/props/learn.webp" alt=""><span>تعلّم الحركة</span></button>
@@ -86,14 +91,14 @@
     <button data-k="kit" data-testid="tools-more"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2.2"/></svg><span>الأدوات</span></button>
   </div>
   <button class="kit" data-testid="tmp-tools-kit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/></svg><span>الأدوات</span></button>
-  <a class="today-link" href="#" data-testid="today-link">وش فيه اليوم</a>
+  <a class="today-link" href="#" data-testid="today-link">تمرين اليوم</a>
   <p class="free-st" data-testid="status"><span class="status-tag">اشتراكك خلص</span><b>باقي لك ببلاش</b></p>
   <div class="freerow"><button data-testid="tmp-more-training">أبغى أتمرن أكثر</button><button data-testid="tmp-next-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>تمرينك الجاي مقفول</button></div>
   <div class="t21" role="status"><b></b><p></p></div>
 
   <div class="fwc" data-testid="fw-card" hidden><span class="status-tag">أسبوعك الأول</span><span class="fwk" data-testid="fw-commit-card"><button class="fw-commit" data-testid="fw-commit"></button></span><b data-testid="fw-count"></b><span class="pips" aria-hidden="true"></span></div>
   <nav class="tabs" aria-label="الأقسام">
-    <button class="tab on" data-icon="arena" data-testid="tab-today" aria-current="page"><i>الساحة</i></button>
+    <button class="tab on" data-icon="arena" data-testid="tab-today" aria-current="page"><i>النزال</i></button>
     <button class="tab" data-icon="road" data-testid="tab-missions"><i>الطريق</i></button>
     <button class="tab" data-icon="locker" data-testid="tab-progress"><i>الخزانة</i></button>
     <button class="tab" data-icon="team" data-testid="tab-community"><i>الفريق</i></button>
@@ -125,7 +130,7 @@
   <div id="food"></div>
   <p class="planline" data-testid="plan-line" role="status"></p>
   <p class="goline" data-testid="go-line" role="status"></p>
-  <div class="cbk" data-testid="back-mark"><b>ضربة الرجعة</b><button data-testid="back-share">ورّيها فريقك</button></div>
+  <div class="cbk" data-testid="back-mark"><b>ضربة الرجعة</b><button data-testid="back-share">ورّي فريقك</button></div>
   <div class="proud proud-card" data-testid="proud-card" role="status"><p></p><small>كوتش عُدي</small></div>
   <div class="proud tcard" role="status"><p></p><small></small></div>
   <p class="weekline" data-testid="week-line" role="status"></p>
