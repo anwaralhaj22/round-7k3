@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>1%: الجولة، 3 أيام</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/cairo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="ctl" aria-label="أزرار التجربة">
+  <button id="c-test" aria-expanded="false">للتجربة</button>
+  <button id="c-mode">قصة التجربة</button>
+  <button id="c-prev" hidden>أمس</button>
+  <button id="c-next" hidden>بكرة</button>
+  <button id="c-wipe">ابدأ من أول</button>
+  <button id="c-first">أول دخول</button>
+  <button id="c-look">رجل</button>
+  <button id="c-day">اليوم <span class="num">1</span></button>
+  <button id="c-back">رجع بعد غياب</button>
+  <button id="c-renew" hidden>جدّد</button>
+  <button id="c-sound">صوت</button>
+  <button id="c-hit">الضربة: تلقائي</button>
+  <button id="c-again">من جديد</button>
+  <button id="c-50">الرتبة <span class="num">50</span></button>
+  <button id="c-block">خلص البلوك</button>
+  <button id="c-full" hidden>خلّص التمرين</button>
+  <button id="c-log">التسجيل: <span>زي اليوم</span></button>
+  <button id="c-state">الحالة</button>
+  <button id="c-tools">الأدوات: <span>بلا</span></button>
+  <button id="c-week" aria-pressed="false">الأسبوع</button>
+  <button id="c-team" aria-pressed="false" hidden>الفريق</button>
+  <button id="c-spot" hidden>مكان شريك</button>
+</div>
+
+<div class="screen" data-testid="renewed-home">
+  <div class="world">
+    <img class="sky" alt="">
+    <div class="fig boss" data-testid="boss"><div class="lean"><img alt="محروق، وحش الشهر"></div></div>
+    <img class="front" alt="">
+    <div class="dust"></div>
+    <div class="embers"></div>
+    <div class="dim"></div>
+    <div class="pots" data-testid="boss-health"></div>
+    <div class="egg"></div>
+    <div class="contact" style="left:40px;top:554px;width:150px;height:24px"></div>
+    <div class="fig hero" data-testid="hero"><div class="step"><div class="body"><img class="guard" alt=""><img class="wind" alt=""><img class="strike" alt=""><img class="mark" src="art/armor/mark-burnout.webp" alt=""></div></div><i class="fistglow"></i></div>
+    <div class="target"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2.5a1.6 1.6 0 0 1 1.6 1.6V10l.5-.1a1.5 1.5 0 0 1 1.9 1l.1.2a1.5 1.5 0 0 1 2.4.9 1.5 1.5 0 0 1 2.4 1.1v3.4c0 3.2-2.2 5.5-5.4 5.5h-1c-1.6 0-3-.8-3.9-2.1l-3-4.6a1.5 1.5 0 0 1 2.3-1.9l1.5 1.5V4.1A1.6 1.6 0 0 1 9 2.5Z"/></svg></div>
+    <div class="spark"></div>
+    <div class="burst"></div>
+    <i class="shock"></i>
+    <div class="shade-b"></div>
+  </div>
+
+  <div class="lbl bosslbl" data-testid="boss-label">
+    <small data-k="kicker">وحش الشهر</small><b data-k="name">محروق</b>
+    <div class="hp"><span class="num" data-hp>290</span> من <span class="num" data-max>1,000</span> عافية باقية<svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div>
+    <div class="beaten">انطرح!</div>
+    <div class="wait-line" data-testid="wait-line">يطيح مع تمرينك الجاي</div>
+    <div class="back-line" data-testid="back-line"></div>
+    <div class="rest-line" data-testid="rest-line"></div>
+    <div class="free-line" data-testid="tmp-free-hit"></div>
+  </div>
+  <div class="dmg num"></div>
+  <b class="backname" aria-hidden="true">ضربة الرجعة</b>
+  <p class="egg-line" data-testid="egg-line"></p>
+
+  <div class="rankpill" data-testid="rank-tile"><small data-testid="rank-number">الرتبة <span class="num rn">12</span></small><b data-testid="rank-title">المتحدي</b><div class="bar"><i></i></div></div>
+
+  <div class="corner" style="left:16px"><button class="ib" data-icon="bell" data-testid="notice-bell" aria-label="التنبيهات"></button><button class="ib" data-icon="gear" data-testid="settings-door" aria-label="الإعدادات"></button></div>
+
+  <div class="week" data-testid="week-strip" aria-label="أسبوعك"></div>
+  <div class="wkg"><button class="wk-card" data-testid="weeks-card"><b></b><span class="sr" data-testid="wr-this-week"></span></button></div>
+
+  <button class="go" data-testid="cta"><i class="lift"></i><span class="slab"><i class="go-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 12"/><path transform="translate(6.5 6.2) scale(.48)" d="M13 3L5 13h6l-1 8 8-10h-6z" fill="currentColor" stroke="none"/></svg></i><small class="go-n">ضربة الرجعة</small><small class="go-f" data-testid="tmp-free-card">تمرين الأسبوع المجاني</small><b class="go-a">ابدأ</b><span class="go-b" data-testid="day-title">تمرين للجسم كله</span><span class="go-c"><span class="num">32</span> دقيقة</span></span></button>
+  <button class="go rest-go" data-testid="rest-go"><i class="lift"></i><span class="slab"><b>اطرح الوحش</b></span></button>
+  <div class="tools" data-testid="tmp-tools-row" role="group" aria-label="أدوات التمرين">
+    <button class="shr" data-testid="tmp-boss-share" hidden><span></span></button>
+    <button data-k="breath" data-testid="tmp-breath"><img class="tp" src="art/props/breath.webp" alt=""><span>تنفس واسترخي</span></button>
+    <div class="restrow"><button data-testid="rest-done">خلصت اليوم</button><button data-testid="rest-next">الجاي <span></span></button></div>
+    <button data-k="own" data-testid="own-entry"><img class="tp" src="art/props/own.webp" alt=""><span>تمرينك على كيفك</span></button>
+    <button data-k="out" data-testid="tmp-outside-row"><img class="tp" src="art/props/out.webp" alt=""><span>تمرنت برا التطبيق؟</span></button>
+    <button data-k="learn" data-testid="learn-card"><img class="tp" src="art/props/learn.webp" alt=""><span>تعلّم الحركة</span></button>
+    <button data-k="move" data-testid="move-day" hidden><span>أبغى أسويه يوم ثاني</span></button>
+    <button data-k="kit" data-testid="tools-more"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2.2"/></svg><span>الأدوات</span></button>
+  </div>
+  <button class="kit" data-testid="tmp-tools-kit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/></svg><span>الأدوات</span></button>
+  <a class="today-link" href="#" data-testid="today-link">وش فيه اليوم</a>
+  <p class="free-st" data-testid="status"><span class="status-tag">اشتراكك خلص</span><b>باقي لك ببلاش</b></p>
+  <div class="freerow"><button data-testid="tmp-more-training">أبغى أتمرن أكثر</button><button data-testid="tmp-next-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>تمرينك الجاي مقفول</button></div>
+  <div class="t21" role="status"><b></b><p></p></div>
+
+  <div class="fwc" data-testid="fw-card" hidden><span class="status-tag">أسبوعك الأول</span><span class="fwk" data-testid="fw-commit-card"><button class="fw-commit" data-testid="fw-commit"></button></span><b data-testid="fw-count"></b><span class="pips" aria-hidden="true"></span></div>
+  <nav class="tabs" aria-label="الأقسام">
+    <button class="tab on" data-icon="arena" data-testid="tab-today" aria-current="page"><i>الساحة</i></button>
+    <button class="tab" data-icon="road" data-testid="tab-missions"><i>الطريق</i></button>
+    <button class="tab" data-icon="locker" data-testid="tab-progress"><i>الخزانة</i></button>
+    <button class="tab" data-icon="team" data-testid="tab-community"><i>الفريق</i></button>
+    <button class="tab" data-icon="food" data-testid="tab-nutrition"><i>خطة التغذية</i></button>
+  </nav>
+
+  <div class="stamp">رقم قياسي جديد</div>
+  <p class="stamp-why" data-testid="stamp-why"></p>
+  <div id="chips"></div>
+  <div id="flash"></div>
+  <div id="skip"></div>
+  <div id="moment"><div class="mo"></div></div>
+
+  <div id="player" aria-hidden="true">
+    <img class="vid" alt="">
+    <div class="top"></div><div class="bot"></div>
+    <div class="mname"></div>
+    <div class="rest"></div>
+    <div class="clock num">6</div>
+    <div class="badge"><div class="ring"><i class="face"></i></div><div class="pips"><i></i><i></i></div></div>
+    <button class="x" aria-label="اطلع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="skip">تخطّي</button>
+    <div class="breath" aria-live="polite"><b></b><i></i><small></small><button class="bskip" data-testid="breath-skip"></button></div>
+  </div>
+
+  <div id="locker"></div>
+  <div id="road"></div>
+  <div id="team"></div>
+  <div id="food"></div>
+  <p class="planline" data-testid="plan-line" role="status"></p>
+  <p class="goline" data-testid="go-line" role="status"></p>
+  <div class="cbk" data-testid="back-mark"><b>ضربة الرجعة</b><button data-testid="back-share">ورّيها فريقك</button></div>
+  <div class="proud proud-card" data-testid="proud-card" role="status"><p></p><small>كوتش عُدي</small></div>
+  <div class="proud tcard" role="status"><p></p><small></small></div>
+  <p class="weekline" data-testid="week-line" role="status"></p>
+  <div class="cheat" data-testid="cheat-rushed" role="alert"><p></p><button class="k-close" aria-label="إغلاق"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></b></button></div>
+  <div id="pages" aria-hidden="true" inert></div>
+  <div id="gs" aria-hidden="true" inert><div class="k-scrim"></div><div class="k-sheet down" role="dialog" aria-modal="true"><i class="k-grab"></i><button class="k-close" aria-label="إغلاق"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></b></button><div class="gs-in"></div></div></div>
+  <div id="lg" aria-hidden="true" inert><div class="k-scrim"></div><div class="k-sheet down" role="dialog" aria-modal="true" aria-labelledby="lg-h" data-testid="log-sheet"><i class="k-grab"></i>
+    <button class="k-close" aria-label="إغلاق"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></b></button>
+    <h2 id="lg-h">سجّل الوزن</h2><p class="lg-sub"></p>
+    <div class="lg-last"><div><small>آخر مرة</small><b></b></div><button class="lg-same">نفس آخر مرة</button></div>
+    <span class="lg-f lg-wl"></span>
+    <div class="lg-step"><button data-testid="log-less" aria-label="أقل الوزن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><input data-testid="log-weight" inputmode="decimal" enterkeyhint="done" aria-label="الوزن"><button data-testid="log-more" aria-label="أكثر الوزن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <span class="lg-f lg-rl"></span>
+    <div class="lg-step"><button data-testid="log-reps-less" aria-label="أقل كم عدة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><input data-testid="log-reps" inputmode="numeric" enterkeyhint="done" aria-label="كم عدة"><button data-testid="log-reps-more" aria-label="أكثر كم عدة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <p class="lg-jump" role="alert" data-testid="log-jump" hidden></p>
+    <button class="gs-go" data-testid="log-save">تم</button>
+  </div></div>
+  <div id="onb" aria-hidden="true" data-testid="onboarding"></div>
+  <div class="note"></div>
+</div>
+<script src="days.js"></script>
+<script src="mix.js"></script>
+<script src="first.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
